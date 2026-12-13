@@ -2,6 +2,7 @@
 title: 读完一章，先合上书
 date: 2026-12-13 07:40:00
 categories: 阅读
+tags: [读书笔记, 阅读方法]
 description: 给读书笔记留三个问题，让下次翻开它时，还能想起当初在想什么。
 cover: /lake.svg
 ---

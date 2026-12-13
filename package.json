@@ -2,7 +2,9 @@
   "name": "shanjian-blog",
   "private": true,
   "version": "1.0.0",
-  "hexo": { "version": "8.1.2" },
+  "hexo": {
+    "version": "8.1.2"
+  },
   "scripts": {
     "start": "hexo server -i 127.0.0.1",
     "build": "hexo clean && hexo generate",
@@ -15,8 +17,12 @@
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-feed": "^3.0.0",
     "hexo-generator-index": "^4.0.0",
+    "hexo-generator-sitemap": "^3.0.1",
+    "hexo-generator-tag": "^2.0.0",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^7.0.0",
-    "hexo-server": "^3.0.0"
+    "hexo-server": "^3.0.0",
+    "highlight.js": "^11.12.0",
+    "lucide": "^0.468.0"
   }
 }

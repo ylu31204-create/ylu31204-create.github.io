@@ -2,6 +2,8 @@
 title: 用 Hexo 和 GitHub Pages 搭建个人博客
 date: 2026-12-13 07:50:00
 categories: 技术
+tags: [Hexo, GitHub, 博客搭建]
+sticky: 10
 description: 一篇 Markdown 文件怎样变成网页？从本地预览到自动部署，沿着一篇文章走一遍。
 cover: /cabin.svg
 ---

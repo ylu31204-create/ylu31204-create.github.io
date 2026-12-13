@@ -2,6 +2,7 @@
 title: 写在第一篇，给文字一个落脚处
 date: 2026-12-13 08:00:00
 categories: 随笔
+tags: [写作, 生活]
 description: 从一个空白仓库开始，给零散的想法、做过的实验和读过的书留一个位置。
 cover: /hills.svg
 ---

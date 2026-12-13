@@ -23,4 +23,30 @@ feed:
   path: atom.xml
   limit: 20
   content: true
-syntax_highlighter: false
+syntax_highlighter: highlight.js
+highlight:
+  enable: true
+  line_number: false
+  auto_detect: false
+  wrap: true
+tag_generator:
+  per_page: 8
+index_generator:
+  per_page: 8
+  order_by: -date
+sitemap:
+  path: sitemap.xml
+shanjian:
+  accent: "#34758c"
+  logo: /mark.svg
+  avatar: /mark.svg
+  bio: 记录技术、阅读和日常生活。
+  nav:
+    - { label: 首页, href: / }
+    - { label: 分类, href: /categories/ }
+    - { label: 标签, href: /tags/ }
+    - { label: 归档, href: /archives/ }
+    - { label: 关于, href: /about/ }
+  covers: false
+  comments: true
+  counter: true

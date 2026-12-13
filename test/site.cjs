@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve('public');
 const posts = JSON.parse(fs.readFileSync('public/search.json','utf8'));
 assert(Array.isArray(posts));
-const expected = ['/', '/about/', '/archives/', '/atom.xml', '/404.html', '/mountains.svg', ...posts.map(p => '/'+p.path)];
+const expected = ['/', '/about/', '/archives/', '/atom.xml', '/404.html', '/mountains.svg','/tags/','/categories/','/articles.json','/sitemap.xml','/robots.txt','/site.js', ...posts.map(p => '/'+p.path)];
 function check(url, source) {
   const rel = decodeURIComponent(new URL(url, 'https://local.invalid/').pathname);
   const file = path.join(root, rel, rel.endsWith('/') ? 'index.html' : '');
@@ -20,5 +20,12 @@ for (const file of fs.readdirSync(root, {recursive:true})) {
     if (!url.startsWith('//')) check(url,file);
   }
   count++;
+}
+const articles=JSON.parse(fs.readFileSync('public/articles.json','utf8'));
+assert.equal(articles.length,posts.length);
+for(const article of articles){
+  const page=fs.readFileSync(path.join(root,article.path,'index.html'),'utf8');
+  assert(page.includes('class="prose"'));
+  if(page.includes('data-comments="true"'))assert(page.includes(article.key));
 }
 console.log('Verified '+count+' pages and '+posts.length+' indexed posts.');

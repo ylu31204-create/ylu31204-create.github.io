@@ -1,6 +1,10 @@
-<article class="reading">
-<%- partial('meta',{post:page}) %>
-<h1><%= page.title %></h1>
+<% const contents=toc(page.content,{list_number:false,max_depth:3}); %>
+<div class="postLayout"><article class="post">
+<div class="crumb"><a href="/">首页</a>　›　<a href="/archives/">博客</a>　›　<% page.categories.each(c=>{ %><a href="<%= url_for(c.path) %>"><%= c.name %></a>　›　<% }) %><%= page.title %></div>
+<h1><%= page.title %></h1><%- partial('meta',{post:page}) %>
+<% if(contents){ %><details><summary>文章目录</summary><%- contents %></details><% } %>
 <div class="prose"><%- page.content %></div>
-<div class="post-end"><a href="/archives/">← 文章归档</a><% if(page.prev || page.next) { const more = page.next || page.prev %><a href="<%= url_for(more.path) %>"><%= more.title %> →</a><% } %></div>
-</article>
+<% if(config.shanjian.counter){ %><a class="count" target="_blank" rel="noreferrer" href="https://hits.sh/ylu31204-create.github.io/<%= page.path %>"><img referrerpolicy="no-referrer" alt="查看阅读统计" src="https://hits.sh/ylu31204-create.github.io/<%= page.path.replace(/\/$/,'') %>.svg?label=阅读&amp;color=34758c"></a><% } %>
+<div class="postEnd"><a href="/archives/">← 文章归档</a><% const more=page.next||page.prev;if(more){ %><a href="<%= url_for(more.path) %>"><%= more.title %> →</a><% } %></div>
+<% if(config.shanjian.comments){ %><section id="discussion" data-key="<%= threadKey(page) %>"><h2>评论与点赞</h2><a target="_blank" rel="noopener" href="https://github.com/ylu31204-create/ylu31204-create.github.io/issues">在 GitHub 上参与讨论 ↗</a><div id="comments"></div></section><% } %>
+</article><aside><div class="sticky"><% if(contents){ %><h3>此页内容 <%- glyph('ListTree') %></h3><%- contents %><% } %><%- partial('ranking') %></div></aside></div>

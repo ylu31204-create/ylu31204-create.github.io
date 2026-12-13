@@ -1,0 +1,6 @@
+<div class="ranking">
+<div class="tabs"><button data-rank="featured" class="active">热门文章</button><button data-rank="recent">最近更新</button><% if(config.shanjian.comments){ %><button data-rank="likes">点赞排行</button><% } %></div>
+<% for(const [key,order] of [['featured',{sticky:-1,date:-1}],['recent',{date:-1}]]){ %>
+<ol id="<%= key %>" <%- key==='recent'?'hidden':'' %>><% site.posts.sort('date',-1).toArray().sort((a,b)=>key==='featured'?(b.sticky||0)-(a.sticky||0):0).slice(0,6).forEach(post=>{ %>
+<li><a href="<%= url_for(post.path) %>" title="<%= post.title %>"><%= post.title %></a></li><% }) %></ol><% } %>
+<ol id="likes" hidden></ol></div>

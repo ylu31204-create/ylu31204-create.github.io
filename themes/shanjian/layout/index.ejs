@@ -1,26 +1,21 @@
-<% if(is_home() && page.current === 1) { %>
-<section class="hero">
-<div class="wrap intro">
-<div class="eyebrow">FIELD NOTES</div>
-<h1><%= config.title %><span class="seal" aria-hidden="true">山<br>间</span></h1>
-<p><%= config.subtitle %></p>
-</div>
-</section>
-<% } %>
-<section class="wrap feed">
-<div class="section-title">
-<h2><%= page.category || '最新文章' %></h2>
-<% if (page.category) { %><a href="/">全部文章 ↗</a><% } else { %><a href="/archives/">全部归档 <span>→</span></a><% } %>
-</div>
-<% page.posts.each(post => { %>
-<article class="entry">
-<div>
+<div class="columns">
+<section class="feed">
+<% if(page.category||page.tag){ %><h1 class="viewTitle"><a href="<%= page.tag?'/tags/':'/categories/' %>"><%= page.tag?'标签':'分类' %></a>　/　<%= page.category||page.tag %></h1><% } %>
+<% page.posts.each(post=>{ %>
+<article class="entry card">
+<% if(config.shanjian.covers&&post.cover){ %><a class="cover" href="<%= url_for(post.path) %>"><img alt="" src="<%= post.cover %>"></a><% } %>
+<div><h2><% if(post.sticky>0){ %><em>TOP</em><% } %><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
 <%- partial('meta',{post}) %>
-<h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
-<p><%= post.description || truncate(strip_html(post.content), {length: 80}) %></p>
-</div>
-<% if (post.cover) { %><img src="<%= post.cover %>" width="196" height="116" alt=""><% } %>
+<p><%= post.description||truncate(strip_html(post.excerpt||post.content),{length:165}) %></p></div>
 </article>
 <% }) %>
-<% if (page.total > 1) { %><div class="pagination"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></div><% } %>
+<% if (!page.posts.length){ %><p class="card">暂时还没有文章。</p><% } %>
+<% if(page.total>1){ %><div class="pagination"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></div><% } %>
 </section>
+<aside>
+<div class="author card"><img src="<%= config.shanjian.avatar %>" alt=""><h2><%= config.author %></h2><p><%= config.shanjian.bio %></p>
+<div class="social"><a href="<%= theme.github %>" aria-label="GitHub" title="GitHub"><%- glyph('Github') %></a><a href="/atom.xml" aria-label="订阅" title="订阅"><%- glyph('Rss') %></a><a href="/about/" title="关于我" aria-label="关于我"><%- glyph('Contact') %></a></div></div>
+<div class="quick"><% for(const [i,l,u] of [['Tags','标签','tags'],['Folder','分类','categories'],['Files','归档','archives']]){ %>
+<a class="card" href="/<%= u %>/"><%- glyph(i) %><%= l %></a><% } %></div>
+<%- partial('ranking') %>
+</aside></div>

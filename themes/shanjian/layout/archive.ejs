@@ -1,7 +1,4 @@
-<section class="reading">
-<h1>文章归档</h1>
-<% let last = ''; page.posts.each(post => { const year = date(post.date,'YYYY'); if(last !== year) { last = year; %>
-<h2><%= year %></h2><% } %>
-<a class="archive" href="<%= url_for(post.path) %>"><time><%= date(post.date,'MM.DD') %></time><%= post.title %></a>
-<% }) %>
+<section class="reading"><h1>文章归档</h1>
+<% let last='';page.posts.each(p=>{const month=date(p.date,'YYYY 年 MM 月');if(month!==last){last=month; %>
+<h2><%= month %></h2><% } %><a class="archive" href="<%= url_for(p.path) %>"><time><%= date(p.date,'MM-DD') %></time><%= p.title %></a><% }) %>
 </section>

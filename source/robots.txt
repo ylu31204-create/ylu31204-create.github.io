@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ylu31204-create.github.io/sitemap.xml

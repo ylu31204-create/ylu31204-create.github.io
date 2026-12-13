@@ -13,6 +13,9 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +28,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Prepare public article discussions and view counts
+        run: node automation/threads.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

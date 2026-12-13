@@ -1,3 +1,9 @@
-<div class="meta"><time datetime="<%= date(post.date,'YYYY-MM-DD') %>"><%= date(post.date,'YYYY.MM.DD') %></time>
-<% post.categories.each(cat => { %><a href="<%= url_for(cat.path) %>"><%= cat.name %></a><% }) %>
+<% const words=wordCount(post); %>
+<div class="meta">
+<% if(post.categories.length){ %><span><%- glyph('Folder') %><% post.categories.each(cat=>{ %><a href="<%= url_for(cat.path) %>"><%= cat.name %></a><% }) %></span><% } %>
+<span><%- glyph('BookOpen') %>约 <%= words %> 字　<%= Math.max(1,Math.ceil(words/320)) %> 分钟</span>
+<% if(post.tags.length){ %><span><%- glyph('Tag') %><% post.tags.each(t=>{ %><a class="tag c<%= tone(t.name) %>" href="<%= url_for(t.path) %>"><%= t.name %></a><% }) %></span><% } %>
+<time><%- glyph('CalendarDays') %><%= date(post.date,'YYYY-MM-DD') %></time>
+<% if(config.shanjian.counter && !is_post()){ %><span hidden data-views="<%= threadKey(post) %>"><%- glyph('Eye') %><b></b></span><% } %>
+<% if(config.shanjian.comments){ %><a class="engage" data-key="<%= threadKey(post) %>" href="<%= url_for(post.path) %>#discussion" title="点赞和评论"><%- glyph('Heart') %><b>讨论</b></a><% } %>
 </div>

@@ -1,29 +1,38 @@
-<% const title = page.title || page.category || (is_archive() ? '文章归档' : ''); %>
+<% const title=page.title||page.category||page.tag||(is_archive()?'文章归档':''); const opt=config.shanjian; %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title><%= title ? title + ' · ' : '' %><%= config.title %></title>
-<meta name="description" content="<%= page.description || config.description %>">
-<link rel="canonical" href="<%= full_url_for(page.path) %>">
-<link rel="icon" href="/mark.svg">
+<title><%= title?title+' · ':'' %><%= config.title %></title>
+<meta name="description" content="<%= page.description||config.description %>">
+<meta property="og:title" content="<%= title||config.title %>">
+<meta property="og:type" content="<%= is_post()?'article':'website' %>">
+<meta property="og:description" content="<%= page.description||config.description %>">
+<% if(page.cover){ %><meta property="og:image" content="<%= full_url_for(page.cover) %>"><% } %>
+<link rel="canonical" href="<%= full_url_for(page.path.replace(/index\.html$/,'')) %>">
+<link rel="icon" href="<%= opt.logo %>">
 <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="/atom.xml">
+<script>try{document.documentElement.dataset.mode=localStorage.mode||'light'}catch{}</script>
 <link rel="stylesheet" href="/style.css">
+<style>:root{--accent:<%= /^#[0-9a-f]{6}$/i.test(opt.accent)?opt.accent:'#34758c' %>}</style>
 <script defer src="/search.js"></script>
+<script defer src="/site.js"></script>
 </head>
-<body>
-<header><div class="wrap bar">
-<a href="/" class="brand"><img src="/mark.svg" alt="" width="40" height="36"><span><%= config.author %></span></a>
-<nav aria-label="主导航">
-<% for (const [label, href, active] of [['首页','/',is_home()],['归档','/archives/',is_archive()],['关于','/about/',page.path==='about/index.html']]) { %>
-<a href="<%= href %>" <%- active ? 'aria-current="page"' : '' %>><%= label %></a>
+<body data-counter="<%= !!opt.counter %>" data-comments="<%= !!opt.comments %>">
+<header><div class="bar">
+<a href="/" class="brand"><img src="<%= opt.logo %>" alt=""><%= config.title %></a>
+<button id="search" aria-label="搜索文章"><%- glyph('Search') %><span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<nav id="nav" aria-label="主导航">
+<% for (const {label,href} of opt.nav) { const selected=href==='/'?is_home():('/'+page.path).startsWith(href); const symbol=({'/':'House','/tags/':'Tags','/categories/':'FolderOpen','/archives/':'Archive','/about/':'CircleUserRound'})[href]||'Link'; %>
+<a href="<%= href %>" <%- selected?'aria-current="page"':'' %>><%- glyph(symbol) %><%= label %></a>
 <% } %>
-<button id="search" aria-label="搜索文章" title="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 </nav>
+<button id="mode" aria-label="切换深浅主题"><%- glyph('Sun') %><%- glyph('Moon') %></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><%- glyph('Menu') %></button>
 </div></header>
 <main><%- body %></main>
-<footer class="wrap"><span>© <%= date(Date.now(),'YYYY') %> <%= config.author %></span><a href="<%= theme.github %>">GitHub ↗</a><a href="/atom.xml">RSS ↗</a></footer>
-<dialog aria-label="搜索文章"><form method="dialog"><input type="search" placeholder="搜索标题、分类或正文" aria-label="搜索关键词" autofocus><button aria-label="关闭搜索">×</button></form><div id="hits"></div></dialog>
-</body>
-</html>
+<footer>© <%= date(Date.now(),'YYYY') %> <%= config.author %>　·　<a href="/about/">关于本站</a>　·　<a href="/atom.xml">订阅更新</a></footer>
+<button id="progress" title="回到顶部" hidden>0%</button>
+<dialog aria-label="搜索文章"><form method="dialog"><%- glyph('Search') %><input type="search" placeholder="搜索标题、分类、标签或正文" aria-label="搜索关键词" autofocus><button aria-label="关闭搜索">×</button></form><div id="hits"></div></dialog>
+</body></html>
