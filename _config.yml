@@ -1,0 +1,26 @@
+title: 山间手记
+subtitle: 记录技术、阅读和日常生活。
+description: 山间手记，关于技术实践、阅读笔记与日常观察的个人博客。
+author: ylu31204-create
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://ylu31204-create.github.io
+root: /
+permalink: posts/:title/
+theme: shanjian
+default_layout: post
+new_post_name: :title.md
+updated_option: date
+per_page: 8
+archive_generator:
+  per_page: 0
+  yearly: false
+  monthly: false
+category_generator:
+  per_page: 8
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: true
+syntax_highlighter: false

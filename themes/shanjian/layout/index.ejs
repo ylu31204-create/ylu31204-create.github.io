@@ -1,0 +1,26 @@
+<% if(is_home() && page.current === 1) { %>
+<section class="hero">
+<div class="wrap intro">
+<div class="eyebrow">FIELD NOTES</div>
+<h1><%= config.title %><span class="seal" aria-hidden="true">山<br>间</span></h1>
+<p><%= config.subtitle %></p>
+</div>
+</section>
+<% } %>
+<section class="wrap feed">
+<div class="section-title">
+<h2><%= page.category || '最新文章' %></h2>
+<% if (page.category) { %><a href="/">全部文章 ↗</a><% } else { %><a href="/archives/">全部归档 <span>→</span></a><% } %>
+</div>
+<% page.posts.each(post => { %>
+<article class="entry">
+<div>
+<%- partial('meta',{post}) %>
+<h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+<p><%= post.description || truncate(strip_html(post.content), {length: 80}) %></p>
+</div>
+<% if (post.cover) { %><img src="<%= post.cover %>" width="196" height="116" alt=""><% } %>
+</article>
+<% }) %>
+<% if (page.total > 1) { %><div class="pagination"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></div><% } %>
+</section>

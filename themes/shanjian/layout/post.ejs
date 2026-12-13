@@ -1,0 +1,6 @@
+<article class="reading">
+<%- partial('meta',{post:page}) %>
+<h1><%= page.title %></h1>
+<div class="prose"><%- page.content %></div>
+<div class="post-end"><a href="/archives/">← 文章归档</a><% if(page.prev || page.next) { const more = page.next || page.prev %><a href="<%= url_for(more.path) %>"><%= more.title %> →</a><% } %></div>
+</article>
