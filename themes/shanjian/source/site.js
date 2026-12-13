@@ -43,7 +43,7 @@ function rank(posts){
   const heart=$('.engage[data-key="'+p.key+'"] b');
   const views=$('[data-views="'+p.key+'"]');
   if(heart&&p.issue)heart.textContent=p.likes;
-  if(views&&Number.isFinite(p.views)){views.hidden=false;views.querySelector('b').textContent=p.views}
+  if(views&&Number.isFinite(p.views)){views.hidden=false;views.title='上次发布时的阅读次数';views.querySelector('b').textContent=p.views}
  }
  if(!$('#featured'))return;
  for(const key of ['likes','featured']){
@@ -55,7 +55,10 @@ function rank(posts){
      if(key==='featured')$('[data-rank="featured"]').textContent='精选文章';
      continue;
    }
-   if(key==='featured')$('[data-rank="featured"]').textContent='热门文章';
+   if(key==='featured'){
+     $('[data-rank="featured"]').textContent='热门文章';
+     ol.title='按上次发布时的阅读次数排列';
+   }
    ol.replaceChildren();
    for(const p of rows){
      const li=document.createElement('li'),link=document.createElement('a'),num=document.createElement('small');

@@ -39,6 +39,7 @@ async function main(){
        try{
          const r=await fetch('https://hits.sh/api/urns/'+host+'/'+encodeURI(p.path.replace(/\/$/,'')),{signal:AbortSignal.timeout(4500)});
          if(r.ok)p.views=(await r.json()).total;
+         else if(r.status===404)p.views=0;
        }catch{console.log('统计暂不可用',p.key)}
      }
    }
